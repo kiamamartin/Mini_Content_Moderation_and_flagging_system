@@ -1,0 +1,29 @@
+{% extends 'posts/base.html' %}
+{% block title %}Create Post{% endblock %}
+{% block content %}
+    <div class="card shadow-sm p-4">
+        <h3 class="mb-3 text-center">Submit a New Post</h3>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="user" class="form-label">Your Name</label>
+                <input type="text"
+                    class="form-control"
+                    id="user"
+                    name="user"
+                    placeholder="Enter your name"
+                    required>
+        </div>
+            <div class="mb-3">
+                <label for="content" class="form-label">Post Content</label>
+                <textarea class="form-control"
+                        id="content"
+                        name="content"
+                        rows="4"
+                        placeholder="Type your message..."
+                        required></textarea>
+        </div>
+            <button type="submit" class="btn btn-primary w-100">Submit Post</button>
+        </form>
+    </div>
+{% endblock %}

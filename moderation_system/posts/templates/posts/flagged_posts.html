@@ -1,0 +1,23 @@
+{% extends 'posts/base.html' %}
+{% block title %}Flagged Posts{% endblock %}
+{% block content %}
+    <div class="card shadow-sm p-4">
+        <h3 class="text-center mb-3 text-danger">🚩 Flagged Posts</h3>
+        {% if flagged %}
+            <div class="list-group">
+                {% for post in flagged %}
+                    <div class="list-group-item mb-3">
+                        <h5 class="mb-1 text-primary">{{ post.user }}</h5>
+                        <p class="mb-1">{{ post.content }}</p>
+                        <small class="text-muted">Flagged on {{ post.created_at }}</small>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-success text-center" role="alert">✅ No flagged posts at the moment.</div>
+        {% endif %}
+        <div class="text-center mt-3">
+            <a href="/" class="btn btn-secondary">Submit Another Post</a>
+        </div>
+    </div>
+{% endblock %}

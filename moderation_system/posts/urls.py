@@ -1,0 +1,8 @@
+from django.urls import path
+from . import views
+
+
+urlpatterns = [
+    path("", views.create_post, name="create_post"),
+    path("flagged/", views.flagged_posts, name="flagged_posts"),
+]
